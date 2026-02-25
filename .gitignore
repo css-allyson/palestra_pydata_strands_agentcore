@@ -1,0 +1,9 @@
+node_modules
+.env
+__pycache__/
+*.zip
+venv/
+.ruff_cache/
+.bedrock_agentcore.yaml
+.dockerignore
+.bedrock_agentcore/

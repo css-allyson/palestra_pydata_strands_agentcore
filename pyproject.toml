@@ -1,0 +1,14 @@
+[project]
+name = "pydata"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "agentcore>=0.1.6",
+    "bedrock-agentcore>=1.3.2",
+    "boto3>=1.42.55",
+    "strands-agents>=1.27.0",
+    "strands-agents-tools>=0.2.21",
+    "streamlit>=1.54.0",
+]
