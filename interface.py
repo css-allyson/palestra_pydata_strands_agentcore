@@ -6,7 +6,7 @@ import boto3
 import streamlit as st
 
 # ARN do agente de clima
-RUNTIME_ARN = "coloque seu ARN aqui"
+RUNTIME_ARN = "Insira o ARN do seu agente aqui"
 REGION = "us-west-2"
 
 

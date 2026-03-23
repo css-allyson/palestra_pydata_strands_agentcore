@@ -7,3 +7,4 @@ venv/
 .bedrock_agentcore.yaml
 .dockerignore
 .bedrock_agentcore/
+CLAUDE.md

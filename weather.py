@@ -1,7 +1,34 @@
 from strands import Agent
+from strands.models import BedrockModel
 from strands_tools import http_request
+import boto3
+import os
+from botocore.config import Config
 
-# Define um prompt de sistema focado em clima
+# ============================================================
+# MODELO
+# ============================================================
+
+session = boto3.Session(
+    region_name=os.getenv("REGION") or os.getenv("AWS_DEFAULT_REGION") or "us-west-2"
+)
+
+bedrock_client = session.client(
+    "bedrock-runtime",
+    region_name="us-west-2",
+    config=Config(retries={"max_attempts": 10, "mode": "standard"}),
+)
+
+bedrock_model = BedrockModel(
+    model_id="openai.gpt-oss-120b-1:0",
+    region_name="us-west-2",
+    temperature=0.3,
+)
+
+# ============================================================
+# AGENTE
+# ============================================================
+
 WEATHER_SYSTEM_PROMPT = """Você é um assistente de clima com capacidade de realizar requisições HTTP. Você pode:
 
 1. Fazer requisições HTTP para a API Open-Meteo
@@ -21,13 +48,33 @@ Ao exibir respostas:
 Sempre explique claramente as condições climáticas e forneça contexto para a previsão.
 """
 
-# Cria um agente com capacidade de requisições HTTP
 weather_agent = Agent(
     system_prompt=WEATHER_SYSTEM_PROMPT,
-    tools=[http_request],  # Habilita explicitamente a ferramenta http_request
+    tools=[http_request],
+    model=bedrock_model,
 )
 
+# ============================================================
+# LOOP INTERATIVO
+# ============================================================
 
-response = weather_agent("Como está o tempo em Natal/RN?")
-response = weather_agent("Vai chover amanhã em São Paulo?")
-response = weather_agent("Compare a temperatura de Recife e Fortaleza")
+print("=" * 60)
+print("  Assistente de Clima")
+print("  Digite 'sair' para encerrar")
+print("=" * 60)
+
+while True:
+    try:
+        pergunta = input("\nVocê: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\nEncerrando...")
+        break
+
+    if not pergunta:
+        continue
+
+    if pergunta.lower() == "sair":
+        print("Encerrando...")
+        break
+
+    weather_agent(pergunta)
